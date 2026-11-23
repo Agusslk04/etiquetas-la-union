@@ -24,6 +24,8 @@ class FormatoEtiquetaTest {
 		assertEquals(FormatoEtiqueta.A4, FormatoEtiqueta.de("a4"));
 		assertEquals(FormatoEtiqueta.SUPEROFERTA_A4, FormatoEtiqueta.de("superoferta-a4"));
 		assertEquals(FormatoEtiqueta.MEDIA_SUPEROFERTA, FormatoEtiqueta.de("media-superoferta"));
+		assertEquals(FormatoEtiqueta.OFERTAS_LOCAS_A4, FormatoEtiqueta.de("ofertas-locas-a4"));
+		assertEquals(FormatoEtiqueta.MEDIA_OFERTAS_LOCAS, FormatoEtiqueta.de("media-ofertas-locas"));
 		assertEquals(FormatoEtiqueta.GRANDE, FormatoEtiqueta.de("grande"));
 		assertEquals(FormatoEtiqueta.GRANDE, FormatoEtiqueta.de(null));
 		assertEquals(FormatoEtiqueta.GRANDE, FormatoEtiqueta.de("cualquier cosa"));
@@ -54,7 +56,7 @@ class FormatoEtiquetaTest {
 		assertEquals(1, FormatoEtiqueta.MEDIA.hojasPara(1));
 		assertEquals(2, FormatoEtiqueta.MEDIA_OFERTA.hojasPara(3));
 		assertTrue(FormatoEtiqueta.MEDIA.isHojaVertical());
-		for (FormatoEtiqueta f : List.of(FormatoEtiqueta.A4, FormatoEtiqueta.SUPEROFERTA_A4)) {
+		for (FormatoEtiqueta f : List.of(FormatoEtiqueta.A4, FormatoEtiqueta.SUPEROFERTA_A4, FormatoEtiqueta.OFERTAS_LOCAS_A4)) {
 			assertEquals(1, f.getPorHoja());
 			assertFalse(f.isHojaVertical());
 			assertEquals(3, f.hojasPara(3));
@@ -63,6 +65,10 @@ class FormatoEtiquetaTest {
 		assertTrue(FormatoEtiqueta.MEDIA_SUPEROFERTA.isHojaVertical());
 		assertEquals(1, FormatoEtiqueta.MEDIA_SUPEROFERTA.hojasPara(2));
 		assertEquals(2, FormatoEtiqueta.MEDIA_SUPEROFERTA.hojasPara(3));
+		assertEquals(2, FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.getPorHoja());
+		assertTrue(FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.isHojaVertical());
+		assertEquals(1, FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.hojasPara(2));
+		assertEquals(2, FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.hojasPara(3));
 	}
 
 	@Test
@@ -70,7 +76,8 @@ class FormatoEtiquetaTest {
 		assertEquals(List.of(FormatoEtiqueta.GRANDE, FormatoEtiqueta.MINI, FormatoEtiqueta.CHICA), FormatoEtiqueta.grupo(false));
 		assertEquals(List.of(FormatoEtiqueta.OFERTA_A4, FormatoEtiqueta.MEDIA_OFERTA,
 				FormatoEtiqueta.A4, FormatoEtiqueta.MEDIA, FormatoEtiqueta.SUPEROFERTA_A4,
-				FormatoEtiqueta.MEDIA_SUPEROFERTA), FormatoEtiqueta.grupo(true));
+				FormatoEtiqueta.MEDIA_SUPEROFERTA, FormatoEtiqueta.OFERTAS_LOCAS_A4,
+				FormatoEtiqueta.MEDIA_OFERTAS_LOCAS), FormatoEtiqueta.grupo(true));
 
 		// Las dos medidas de cada diseño comparten fondo; los diseños tienen fondos distintos
 		assertNull(FormatoEtiqueta.GRANDE.getFondo());
@@ -86,6 +93,14 @@ class FormatoEtiquetaTest {
 		assertTrue(FormatoEtiqueta.MEDIA_SUPEROFERTA.isSuperoferta());
 		assertFalse(FormatoEtiqueta.A4.isSuperoferta());
 		assertFalse(FormatoEtiqueta.OFERTA_A4.isSuperoferta());
+		assertEquals(FormatoEtiqueta.OFERTAS_LOCAS_A4.getFondo(), FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.getFondo());
+		assertFalse(FormatoEtiqueta.OFERTAS_LOCAS_A4.getFondo().equals(FormatoEtiqueta.SUPEROFERTA_A4.getFondo()));
+		assertEquals("cartel cartel-a4 cartel-ofertas-locas", FormatoEtiqueta.OFERTAS_LOCAS_A4.getClases());
+		assertEquals("cartel cartel-media cartel-ofertas-locas", FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.getClases());
+		for (FormatoEtiqueta f : FormatoEtiqueta.values()) {
+			assertEquals(List.of(FormatoEtiqueta.SUPEROFERTA_A4, FormatoEtiqueta.MEDIA_SUPEROFERTA,
+					FormatoEtiqueta.OFERTAS_LOCAS_A4, FormatoEtiqueta.MEDIA_OFERTAS_LOCAS).contains(f), f.isOfertaPorCantidad());
+		}
 	}
 
 	@Test
@@ -99,6 +114,8 @@ class FormatoEtiquetaTest {
 		assertEquals("1 cartel · A4 · Sin título", FormatoEtiqueta.A4.cantidad(1));
 		assertEquals("1 cartel · A4 · Superoferta", FormatoEtiqueta.SUPEROFERTA_A4.cantidad(1));
 		assertEquals("3 carteles · Media A4 · Superoferta", FormatoEtiqueta.MEDIA_SUPEROFERTA.cantidad(3));
+		assertEquals("1 cartel · A4 · Ofertas locas", FormatoEtiqueta.OFERTAS_LOCAS_A4.cantidad(1));
+		assertEquals("3 carteles · Media A4 · Ofertas locas", FormatoEtiqueta.MEDIA_OFERTAS_LOCAS.cantidad(3));
 	}
 
 }

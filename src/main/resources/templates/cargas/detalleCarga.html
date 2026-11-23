@@ -94,7 +94,7 @@
 						<td class="centro col-num" th:text="${productos.number * productos.size + i.count}">1</td>
 						<td class="col-nombre">
 							<span th:text="${p.nombre}">Producto</span>
-							<span class="chip" th:if="${p.unidadesOferta > 1}" th:text="'Superoferta: ' + ${p.unidadesOferta} + ' ×'">Superoferta</span>
+							<span class="chip" th:if="${p.unidadesOferta > 1}" th:text="'Oferta: ' + ${p.unidadesOferta} + ' ×'">Oferta</span>
 						</td>
 						<td class="col-codigo ocultar-movil" th:text="${p.codigoBarras}"></td>
 						<td class="der col-precio" th:text="${p.precioTexto}">$ 0</td>

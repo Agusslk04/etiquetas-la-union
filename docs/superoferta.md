@@ -2,7 +2,7 @@
 
 El fondo está en `src/main/resources/static/img/cartel-superoferta.png` y se comparte entre A4 completa y media A4. El nombre del producto, el precio y la fecha se dibujan con HTML/CSS para poder cambiarlos e imprimirlos nítidos en ambos tamaños.
 
-La cantidad de unidades se guarda por producto. Con 1 se muestra solo el precio, y con 2 a 99 se antepone «2 ×», «3 ×», etc. únicamente en los dos formatos Superoferta. El importe es el total ingresado, sin multiplicarlo. La columna `unidades_oferta` acepta null para que los productos anteriores sigan mostrando precio simple al actualizar; el getter los interpreta como 1.
+La cantidad de unidades se guarda por producto. Con 1 se muestra solo el precio, y con 2 a 99 se antepone «2 ×», «3 ×», etc. en los formatos Superoferta y Ofertas locas. El importe es el total ingresado, sin multiplicarlo. La columna `unidades_oferta` acepta null para que los productos anteriores sigan mostrando precio simple al actualizar; el getter los interpreta como 1.
 
 Se preparó a partir de la imagen `Nuevo Cartel Ofertas.jpg` proporcionada por el usuario, usando la herramienta integrada de edición de imágenes (ImageGen). Se quitaron el producto y el precio de ejemplo, manteniendo el logo, los títulos y las zonas de escritura. El original del usuario no se modificó.
 

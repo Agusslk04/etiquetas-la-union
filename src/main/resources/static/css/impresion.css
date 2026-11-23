@@ -169,14 +169,16 @@
 
 .formato-oferta-a4 .grilla,
 .formato-a4 .grilla,
-.formato-superoferta-a4 .grilla {
+.formato-superoferta-a4 .grilla,
+.formato-ofertas-locas-a4 .grilla {
 	grid-template-columns: 297mm;
 	grid-template-rows: 210mm;
 }
 
 .formato-media-oferta .grilla,
 .formato-media .grilla,
-.formato-media-superoferta .grilla {
+.formato-media-superoferta .grilla,
+.formato-media-ofertas-locas .grilla {
 	grid-template-columns: 210mm;
 	grid-template-rows: repeat(2, 148.5mm);
 }

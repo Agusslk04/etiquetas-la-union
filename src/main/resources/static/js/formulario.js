@@ -87,7 +87,7 @@
 	function mostrarFormato() {
 		var radio = radiosFormato.filter(function (r) { return r.checked; })[0];
 		var elegido = radio ? radio.value : 'grande';
-		campoOferta.hidden = !(radio && radio.dataset.superoferta === 'true')
+		campoOferta.hidden = !(radio && radio.dataset.ofertaPorCantidad === 'true')
 			&& Number(unidadesOferta.value) === 1 && !campoOferta.classList.contains('con-error');
 		previas.forEach(function (p) { p.hidden = p.dataset.formato !== elegido; });
 		ajustar();

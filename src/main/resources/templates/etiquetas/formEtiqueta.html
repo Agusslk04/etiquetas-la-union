@@ -44,12 +44,12 @@
 				</div>
 
 				<div class="campo" id="campoOferta" th:classappend="${#fields.hasErrors('unidadesOferta')} ? 'con-error'"
-					th:hidden="${!formato.superoferta and (form.unidadesOferta == null or form.unidadesOferta <= 1) and !#fields.hasErrors('unidadesOferta')}">
-					<label for="unidadesOferta">Unidades en Superoferta</label>
+					th:hidden="${!formato.ofertaPorCantidad and (form.unidadesOferta == null or form.unidadesOferta <= 1) and !#fields.hasErrors('unidadesOferta')}">
+					<label for="unidadesOferta">Unidades de la oferta</label>
 					<input type="number" class="entrada" th:field="*{unidadesOferta}" min="1" max="99" step="1"
 						aria-describedby="ayudaOferta" required>
 					<small class="ayuda" id="ayudaOferta">1 = solo precio · 2 = 2 × · 3 = 3 ×. El precio es el total de la oferta.
-						Se aplica a A4 Superoferta y Media A4 Superoferta.</small>
+						Se aplica a Superoferta y Ofertas locas, en A4 completa y media A4.</small>
 					<small class="error" th:if="${#fields.hasErrors('unidadesOferta')}">Elegí un número entero entre 1 y 99.</small>
 				</div>
 

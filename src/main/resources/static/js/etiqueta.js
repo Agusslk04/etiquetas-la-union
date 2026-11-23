@@ -39,7 +39,9 @@
 		a4: { nombre: [21.2, 5.7], precio: [70.7, 17] },
 		media: { nombre: [15, 4], precio: [50, 12] },
 		'superoferta-a4': { nombre: [13.5, 4.2], precio: [64, 17] },
-		'media-superoferta': { nombre: [9.5, 3], precio: [45.25, 12] }
+		'media-superoferta': { nombre: [9.5, 3], precio: [45.25, 12] },
+		'ofertas-locas-a4': { nombre: [12, 3.5], precio: [41, 12] },
+		'media-ofertas-locas': { nombre: [8.5, 2.5], precio: [29, 8.5] }
 	};
 
 	function ajustarEtiqueta(et) {

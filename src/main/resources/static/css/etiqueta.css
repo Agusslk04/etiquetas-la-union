@@ -340,7 +340,7 @@
 /* =========================================================
    Carteles · A4 y media A4 (diseños de La Unión)
    El fondo es la imagen de cada diseño; encima van el nombre (recuadro
-   blanco o zona libre) y el precio (recuadro amarillo).
+   blanco o zona libre) y el precio (recuadro amarillo o rojo).
    Todo se mide en "u": 1 u = 1 mm en el A4 y 0,707 mm en la media A4,
    que es el mismo diseño achicado.
    ========================================================= */
@@ -416,7 +416,24 @@
 	height: calc(49 * var(--u));
 }
 
-/* Precio negro sobre el amarillo. Interlineado corto: los números quedan
+/* Ofertas locas: nombre y precio negros sobre sus respectivos recuadros. */
+.cartel-ofertas-locas .et-nombre {
+	top: calc(137 * var(--u));
+	left: calc(65 * var(--u));
+	right: calc(61 * var(--u));
+	height: calc(12.8 * var(--u));
+	color: #111;
+}
+
+.cartel-ofertas-locas .et-precio {
+	top: calc(159.7 * var(--u));
+	left: calc(65 * var(--u));
+	right: calc(65 * var(--u));
+	height: calc(32 * var(--u));
+	color: #000;
+}
+
+/* Interlineado corto: los números quedan
    centrados en el recuadro y pueden ser más grandes. */
 .cartel .et-precio-valor {
 	line-height: .78;

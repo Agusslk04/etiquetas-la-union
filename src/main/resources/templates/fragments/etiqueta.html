@@ -5,7 +5,7 @@
 	<!--
 		Etiqueta o cartel de precio. formato = un FormatoEtiqueta:
 		  - etiquetas 13 x 8, 9 x 5 y 6,5 x 3 cm (fondo naranja, código de barras y fecha)
-		  - carteles A4 y media A4 (fondos de La Unión, precio en el recuadro amarillo)
+		  - carteles A4 y media A4 (fondos de La Unión, precio en el recuadro de color)
 		Se usa igual en la vista previa del panel y en las hojas A4 que se imprimen.
 	-->
 	<article th:fragment="etiqueta(nombre, entero, centavos, codigo, fecha, formato, unidadesOferta)" class="etiqueta"
@@ -22,7 +22,7 @@
 
 			<div class="et-precio">
 				<div class="et-precio-valor">
-					<span th:if="${formato.superoferta}" class="et-oferta"
+					<span th:if="${formato.ofertaPorCantidad}" class="et-oferta"
 						th:classappend="${unidadesOferta == null or unidadesOferta <= 1} ? 'vacio'"
 						th:text="${unidadesOferta != null and unidadesOferta > 1} ? ${unidadesOferta} + ' ×' : ''"></span>
 					<span class="et-signo">$</span>
