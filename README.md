@@ -50,6 +50,7 @@ Está instalado como tarea de Windows **"Etiquetas La Union"**:
 | `Quitar del sistema.bat` | Lo apaga y deja de arrancar solo. Los datos quedan. |
 | `Bloquear.bat` | Lo apaga y lo **bloquea** hasta que el proveedor lo habilite (ver *Permiso de uso*). |
 | `Habilitar.bat` | Lo vuelve a habilitar con un permiso del proveedor. |
+| `Borrar todo.bat` | **Borra todo** en esta compu: lo saca de Windows, borra la base y la carpeta. Hace una copia de respaldo en el Escritorio antes. No se puede deshacer. |
 
 - El programa instalado vive en `sistema\` y el registro está en `sistema\logs\etiquetas.log`.
 - PostgreSQL tiene que estar iniciado (servicio `postgresql-x64-18`, arranca con Windows).
