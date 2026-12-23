@@ -2,6 +2,11 @@ target/
 sistema/
 logs/
 respaldos/
+
+# Permiso de uso: la clave PRIVADA queda solo en la compu del proveedor (nunca al repo).
+# El permiso firmado tampoco se versiona (se genera y se lleva en el pendrive).
+clave-privada-licencia.txt
+licencia.firma
 !.mvn/wrapper/maven-wrapper.jar
 !**/src/main/**/target/
 !**/src/test/**/target/

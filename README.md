@@ -48,6 +48,8 @@ Está instalado como tarea de Windows **"Etiquetas La Union"**:
 | `Iniciar Etiquetas.bat` | Lo prende (si estaba detenido) y abre el navegador. |
 | `Detener Etiquetas.bat` | Lo apaga y lo deja en pausa hasta que se use *Iniciar*. |
 | `Quitar del sistema.bat` | Lo apaga y deja de arrancar solo. Los datos quedan. |
+| `Bloquear.bat` | Lo apaga y lo **bloquea** hasta que el proveedor lo habilite (ver *Permiso de uso*). |
+| `Habilitar.bat` | Lo vuelve a habilitar con un permiso del proveedor. |
 
 - El programa instalado vive en `sistema\` y el registro está en `sistema\logs\etiquetas.log`.
 - PostgreSQL tiene que estar iniciado (servicio `postgresql-x64-18`, arranca con Windows).
@@ -66,6 +68,30 @@ Está instalado como tarea de Windows **"Etiquetas La Union"**:
 - Si la carpeta fue copiada a mano (sin Git), la conecta a GitHub sola.
 - Si el sistema no está instalado en esa compu, ofrece instalarlo en `C:\EtiquetasLaUnion`.
 - Después de actualizar, en las otras compus alcanza con recargar la página (Ctrl + F5 si algo se ve raro).
+
+## Permiso de uso (bloquear / habilitar)
+
+El sistema necesita un **permiso de uso** firmado por el proveedor para funcionar. Sin un permiso válido muestra **"Sistema detenido"** y no deja ver ni imprimir nada (los datos quedan guardados).
+
+El permiso se firma con una **clave privada que queda solo en la compu del proveedor** (`clave-privada-licencia.txt`, nunca se sube al repo). Dentro del programa va solo la **clave pública** (`src/main/resources/licencia-publica.txt`), que sirve para verificar pero no para fabricar permisos. Así nadie puede habilitar el sistema sin la aprobación del proveedor, aunque el código sea público.
+
+**Generar un permiso (en la compu del proveedor):**
+
+1. `Generar permiso.bat` → pregunta cuántos días vale (por ejemplo `30`) o `siempre`. La primera vez crea las claves (guardá una copia de `clave-privada-licencia.txt` en un lugar seguro).
+2. Queda el archivo `licencia.firma`. Copialo a un pendrive.
+
+**Habilitar (en la compu del súper):**
+
+1. Pegá `licencia.firma` en la carpeta del sistema (al lado de los `.bat`).
+2. Clic derecho en `Habilitar.bat` → *Ejecutar como administrador*. Lo instala, lo prende y queda arrancando con Windows.
+
+**Bloquear (en la compu del súper):**
+
+- Clic derecho en `Bloquear.bat` → *Ejecutar como administrador* (pide escribir `BLOQUEAR`). Lo apaga, lo saca del inicio de Windows y lo deja imposible de usar. Los datos **no** se borran. Para volver a prenderlo hace falta un permiso del proveedor + `Habilitar.bat`.
+
+- Si el permiso **vence**, el sistema se bloquea solo hasta que se ponga uno nuevo.
+- Al **actualizar** con `Actualizar.bat`, el permiso que ya estaba se mantiene; si no hay permiso, queda en *Sistema detenido*.
+- El código es público: esto frena el uso normal y a cualquiera que no tenga el permiso. Un programador con el código podría sacar el candado y recompilar; para subir la vara se puede poner el repo privado.
 
 ## Usarlo desde otras compus de la red
 
@@ -99,6 +125,8 @@ entity/                    Producto, Carga (cada Excel subido y sus productos)
 repository/                ProductoRepository, CargaRepository
 service/ (+ implement/)    ProductoService, CargaService, CodigoBarrasService (EAN-13 / Code 128 en SVG)
 util/                      Precio, LectorExcel, PlantillaExcel (Apache POI), FormatoEtiqueta (los 11 formatos)
+licencia/                  permiso de uso: Licencia, Permiso, ControlLicencia, FiltroBloqueo (bloqueo)
+                           + HerramientaLicencia (genera claves y permisos, se usa desde Generar permiso.bat)
 controller/                EtiquetaController, CargaController, ProductoController, HojaController,
                            ImpresionController, CodigoBarrasController
 templates/                 vistas Thymeleaf (fragments/etiqueta.html = etiquetas y carteles,
